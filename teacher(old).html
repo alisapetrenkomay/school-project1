@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая страничка | Учителю</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50C878;
+            --accent-color: #FF6B6B;
+            --dark-color: #2C3E50;
+            --light-color: #ECF0F1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sections */
+        .teacher-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .method-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .method-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .conclusions-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .conclusions-list li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: var(--light-color);
+            border-radius: 10px;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        .conclusions-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            position: relative;
+            padding-left: 5rem;
+        }
+
+        .timeline-item::before {
+            content: attr(data-stage);
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item li {
+            margin: 0.5rem 0;
+        }
+
+        /* Criteria */
+        .criteria-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .criteria-item {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .criteria-item .percentage {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient-2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .method-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="group3.html"><i class="fas fa-laptop-code"></i> Группа 3</a></li>
+            <li><a href="all-groups.html"><i class="fas fa-layer-group"></i> Все группы</a></li>
+            <li><a href="conclusions.html"><i class="fas fa-lightbulb"></i> Выводы</a></li>
+            <li><a href="teacher.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Учителю</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1><i class="fas fa-chalkboard-teacher"></i> Методическая страничка для учителей</h1>
+    </section>
+
+    <!-- Teacher Content -->
+    <div class="teacher-content">
+        
+        <!-- Project Passport -->
+        <div class="method-section">
+            <h3><i class="fas fa-clipboard-list"></i> Паспорт проекта</h3>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4>Тип проекта</h4>
+                    <p>Информационно-исследовательский, групповой</p>
+                </div>
+                <div class="info-box">
+                    <h4>Предметная область</h4>
+                    <p>Информатика, математика</p>
+                </div>
+                <div class="info-box">
+                    <h4>Класс</h4>
+                    <p>8 класс</p>
+                </div>
+                <div class="info-box">
+                    <h4>Продолжительность</h4>
+                    <p>4 недели</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals -->
+        <div class="method-section">
+            <h3><i class="fas fa-bullseye"></i> Цели проекта</h3>
+            <ul class="conclusions-list">
+                <li>Сформировать понимание различных систем счисления</li>
+                <li>Показать практическое применение систем счисления</li>
+                <li>Развить навыки исследовательской работы</li>
+                <li>Научить работать с информацией и представлять результаты</li>
+                <li>Развить навыки командной работы</li>
+            </ul>
+        </div>
+
+        <!-- Stages -->
+        <div class="method-section">
+            <h3><i class="fas fa-tasks"></i> Этапы реализации</h3>
+            <div class="timeline">
+                <div class="timeline-item" data-stage="1">
+                    <h4>Подготовительный этап (2-3 урока)</h4>
+                    <ul>
+                        <li>Введение в тему, формулировка вопросов</li>
+                        <li>Формирование групп</li>
+                        <li>Распределение ролей</li>
+                        <li>Планирование работы</li>
+                    </ul>
+                </div>
+                <div class="timeline-item" data-stage="2">
+                    <h4>Основной этап (самостоятельная работа)</h4>
+                    <ul>
+                        <li>Поиск и анализ информации</li>
+                        <li>Создание продуктов (презентация, буклет, сайт)</li>
+                        <li>Консультации с учителем</li>
+                    </ul>
+                </div>
+                <div class="timeline-item" data-stage="3">
+                    <h4>Заключительный этап (2 урока)</h4>
+                    <ul>
+                        <li>Подготовка к защите</li>
+                        <li>Презентация результатов</li>
+                        <li>Рефлексия, оценка</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Criteria -->
+        <div class="method-section">
+            <h3><i class="fas fa-clipboard-check"></i> Критерии оценки</h3>
+            <div class="criteria-list">
+                <div class="criteria-item">
+                    <div class="percentage">40%</div>
+                    <div><strong>Содержание</strong><br>Полнота раскрытия темы, точность информации</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="percentage">30%</div>
+                    <div><strong>Оформление</strong><br>Качество продукта, дизайн, структура</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="percentage">20%</div>
+                    <div><strong>Защита</strong><br>Умение презентовать, отвечать на вопросы</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="percentage">10%</div>
+                    <div><strong>Работа в группе</strong><br>Вклад каждого участника</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sources -->
+        <div class="method-section">
+            <h3><i class="fas fa-book"></i> Источники информации</h3>
+            <ul class="conclusions-list">
+                <li>Учебник информатики для 8 класса</li>
+                <li>Электронные образовательные ресурсы (РЭШ, Учи.ру)</li>
+                <li>Научно-популярная литература о истории математики</li>
+                <li>Онлайн-конвертеры систем счисления</li>
+                <li>Видеоуроки на YouTube</li>
+            </ul>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="method-section">
+            <h3><i class="fas fa-lightbulb"></i> Рекомендации учителю</h3>
+            <ul class="conclusions-list">
+                <li>Проведите вводный урок с демонстрацией примеров разных систем счисления</li>
+                <li>Помогите группам сформулировать конкретные вопросы для исследования</li>
+                <li>Предоставьте шаблоны и примеры оформления продуктов</li>
+                <li>Организуйте промежуточные консультации</li>
+                <li>Создайте атмосферу сотрудничества, а не конкуренции</li>
+            </ul>
+        </div>
+
+        <!-- Technical Recommendations -->
+        <div class="method-section">
+            <h3><i class="fas fa-code"></i> Технические рекомендации</h3>
+            <p style="margin-bottom: 1.5rem;"><strong>Для создания сайта рекомендуется использовать:</strong></p>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4><i class="fab fa-google"></i> Google Sites</h4>
+                    <p>Простой конструктор, бесплатен</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fab fa-microsoft"></i> Microsoft Sway</h4>
+                    <p>Интерактивные презентации</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fas fa-palette"></i> Tilda</h4>
+                    <p>Красивый дизайн (бесплатно 1 сайт)</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fas fa-code"></i> HTML/CSS</h4>
+                    <p>Для продвинутых групп</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts -->
+        <div class="method-section">
+            <h3><i class="fas fa-address-card"></i> Контакты</h3>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4>Учитель</h4>
+                    <p>____________________</p>
+                </div>
+                <div class="info-box">
+                    <h4>Email</h4>
+                    <p>____________________</p>
+                </div>
+                <div class="info-box">
+                    <h4>Школа</h4>
+                    <p>____________________</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="conclusions.html" class="btn"><i class="fas fa-arrow-left"></i> Вернуться к выводам проекта</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Проект "Системы счисления в повседневной жизни" | 8 класс | Методическая страничка</p>
+    </footer>
+
+</body>
+</html>

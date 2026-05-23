@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая страничка | Учителю</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50C878;
+            --accent-color: #FF6B6B;
+            --dark-color: #2C3E50;
+            --light-color: #ECF0F1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sections */
+        .teacher-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .method-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .method-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .conclusions-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .conclusions-list li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: var(--light-color);
+            border-radius: 10px;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        .conclusions-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            position: relative;
+            padding-left: 5rem;
+        }
+
+        .timeline-item::before {
+            content: attr(data-stage);
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item li {
+            margin: 0.5rem 0;
+        }
+
+        /* Criteria Table Styles */
+        .criteria-table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            min-width: 800px;
+        }
+
+        .criteria-table thead {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .criteria-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            position: sticky;
+            top: 0;
+        }
+
+        .criteria-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .criteria-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .criteria-table tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+        .criteria-table tbody tr:last-child td {
+            border-bottom: none;
+            font-weight: 700;
+            background: #f0f4f8;
+        }
+
+        .criteria-table .block-cell {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 140px;
+        }
+
+        .criteria-table .criterion-cell {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .criteria-table .scale-cell {
+            font-weight: 600;
+            color: var(--secondary-color);
+            white-space: nowrap;
+        }
+
+        .criteria-table .score-cell {
+            width: 100px;
+            text-align: center;
+        }
+
+        .criteria-table .score-cell input {
+            width: 60px;
+            padding: 0.4rem;
+            border: 2px solid var(--light-color);
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            transition: border-color 0.2s;
+        }
+
+        .criteria-table .score-cell input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .criteria-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .criteria-legend span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .criteria-legend .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .criteria-legend .dot.content { background: var(--primary-color); }
+        .criteria-legend .dot.tech { background: var(--secondary-color); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient-2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .method-section {
+                padding: 1.5rem;
+            }
+
+            .criteria-table th,
+            .criteria-table td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .criteria-table .block-cell {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="group3.html"><i class="fas fa-laptop-code"></i> Группа 3</a></li>
+            <li><a href="all-groups.html"><i class="fas fa-layer-group"></i> Все группы</a></li>
+            <li><a href="conclusions.html"><i class="fas fa-lightbulb"></i> Выводы</a></li>
+            <li><a href="teacher.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Учителю</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1><i class="fas fa-chalkboard-teacher"></i> Методическая страничка для учителей</h1>
+    </section>
+
+    <!-- Teacher Content -->
+    <div class="teacher-content">
+        
+        <!-- Project Passport -->
+        <div class="method-section">
+            <h3><i class="fas fa-clipboard-list"></i> Паспорт проекта</h3>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4>Тип проекта</h4>
+                    <p>Информационно-исследовательский, групповой</p>
+                </div>
+                <div class="info-box">
+                    <h4>Предметная область</h4>
+                    <p>Информатика, математика</p>
+                </div>
+                <div class="info-box">
+                    <h4>Класс</h4>
+                    <p>8 класс</p>
+                </div>
+                <div class="info-box">
+                    <h4>Продолжительность</h4>
+                    <p>4 недели</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals -->
+        <div class="method-section">
+            <h3><i class="fas fa-bullseye"></i> Цели проекта</h3>
+            <ul class="conclusions-list">
+                <li>Сформировать понимание различных систем счисления</li>
+                <li>Показать практическое применение систем счисления</li>
+                <li>Развить навыки исследовательской работы</li>
+                <li>Научить работать с информацией и представлять результаты</li>
+                <li>Развить навыки командной работы</li>
+            </ul>
+        </div>
+
+        <!-- Stages -->
+        <div class="method-section">
+            <h3><i class="fas fa-tasks"></i> Этапы реализации</h3>
+            <div class="timeline">
+                <div class="timeline-item" data-stage="1">
+                    <h4>Подготовительный этап (2-3 урока)</h4>
+                    <ul>
+                        <li>Введение в тему, формулировка вопросов</li>
+                        <li>Формирование групп</li>
+                        <li>Распределение ролей</li>
+                        <li>Планирование работы</li>
+                    </ul>
+                </div>
+                <div class="timeline-item" data-stage="2">
+                    <h4>Основной этап (самостоятельная работа)</h4>
+                    <ul>
+                        <li>Поиск и анализ информации</li>
+                        <li>Создание продуктов (презентация, буклет, сайт)</li>
+                        <li>Консультации с учителем</li>
+                    </ul>
+                </div>
+                <div class="timeline-item" data-stage="3">
+                    <h4>Заключительный этап (2 урока)</h4>
+                    <ul>
+                        <li>Подготовка к защите</li>
+                        <li>Презентация результатов</li>
+                        <li>Рефлексия, оценка</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Criteria - UPDATED WITH TABLE -->
+        <div class="method-section">
+            <h3><i class="fas fa-clipboard-check"></i> Критерии оценивания информационных продуктов</h3>
+            <p style="margin-bottom: 1rem; color: #666;">Вид продукта: <strong>Сайт</strong></p>
+            
+            <div class="criteria-legend">
+                <span><div class="dot content"></div> Содержательные критерии</span>
+                <span><div class="dot tech"></div> Технологические критерии</span>
+            </div>
+
+            <div class="criteria-table-wrapper">
+                <table class="criteria-table">
+                    <thead>
+                        <tr>
+                            <th>Блок</th>
+                            <th>Критерий</th>
+                            <th>Показатели</th>
+                            <th>Шкалирование</th>
+                            <th>Итоговые баллы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Содержательные критерии -->
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Соответствие целевой аудитории</td>
+                            <td>Текст понятен и полезен</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Соответствие целевой аудитории</td>
+                            <td>Визуальный стиль</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Соответствие целевой аудитории</td>
+                            <td>Глубина подачи выбрана верно</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Полнота контента</td>
+                            <td>Есть все обязательные страницы</td>
+                            <td class="scale-cell">0-6</td>
+                            <td class="score-cell"><input type="number" min="0" max="6"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Полнота контента</td>
+                            <td>Нет пустых разделов или страниц-заглушек</td>
+                            <td class="scale-cell">0-2</td>
+                            <td class="score-cell"><input type="number" min="0" max="2"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Полнота контента</td>
+                            <td>Наличие ссылок на информационные продукты</td>
+                            <td class="scale-cell">0-2</td>
+                            <td class="score-cell"><input type="number" min="0" max="2"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Достоверность и актуальность</td>
+                            <td>Факты, даты, цифры не содержат ошибок</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Достоверность и актуальность</td>
+                            <td>Нет устаревших новостей</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Достоверность и актуальность</td>
+                            <td>Указан год последнего обновления</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Визуализация информации</td>
+                            <td>Сложные данные вынесены в инфографику, диаграммы или таблицы</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Визуализация информации</td>
+                            <td>Изображения/видео несут смысловую нагрузку</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Визуализация информации</td>
+                            <td>Нет переизбытка визуала</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Логика и структура информации</td>
+                            <td>Материал разбит на логические разделы и подразделы</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Логика и структура информации</td>
+                            <td>Заголовки отражают содержание блоков</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell">Содержательные</td>
+                            <td class="criterion-cell">Логика и структура информации</td>
+                            <td>Есть внутренняя связность</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+
+                        <!-- Технологические критерии -->
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Адаптивность</td>
+                            <td>Корректное отображение на мобильных устройствах</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Адаптивность</td>
+                            <td>Корректное отображение на планшетах</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Адаптивность</td>
+                            <td>Корректное отображение на мониторах</td>
+                            <td class="scale-cell">0-2</td>
+                            <td class="score-cell"><input type="number" min="0" max="2"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Навигация</td>
+                            <td>Интуитивно понятная структура</td>
+                            <td class="scale-cell">0-5</td>
+                            <td class="score-cell"><input type="number" min="0" max="5"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Навигация</td>
+                            <td>Любой раздел доступен за 3 клика и менее</td>
+                            <td class="scale-cell">0-2</td>
+                            <td class="score-cell"><input type="number" min="0" max="2"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Навигация</td>
+                            <td>На всех страницах предусмотрена ссылка на главную</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Отсутствие битых ссылок</td>
+                            <td>Отсутствие битых ссылок на продукты других групп</td>
+                            <td class="scale-cell">0-5</td>
+                            <td class="score-cell"><input type="number" min="0" max="5"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Отсутствие битых ссылок</td>
+                            <td>Все якоря ведут на существующие элементы</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Отсутствие битых ссылок</td>
+                            <td>Отсутствие битых ссылок для перехода между страницами сайта</td>
+                            <td class="scale-cell">0-2</td>
+                            <td class="score-cell"><input type="number" min="0" max="2"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Безопасность</td>
+                            <td>Использование HTTPS</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Безопасность</td>
+                            <td>Защита форм от спама</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Безопасность</td>
+                            <td>Отсутствие предупреждений безопасности</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Кросс-браузерность</td>
+                            <td>Сайт корректно работает в Google Chrome</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Кросс-браузерность</td>
+                            <td>Сайт корректно работает в Safari</td>
+                            <td class="scale-cell">0-4</td>
+                            <td class="score-cell"><input type="number" min="0" max="4"></td>
+                        </tr>
+                        <tr>
+                            <td class="block-cell" style="color: var(--secondary-color);">Технологические</td>
+                            <td class="criterion-cell">Кросс-браузерность</td>
+                            <td>Сайт корректно работает в Edge</td>
+                            <td class="scale-cell">0-3</td>
+                            <td class="score-cell"><input type="number" min="0" max="3"></td>
+                        </tr>
+
+                        <!-- ИТОГО -->
+                        <tr>
+                            <td></td>
+                            <td><strong>ВСЕГО</strong></td>
+                            <td></td>
+                            <td class="scale-cell"><strong>0-100</strong></td>
+                            <td class="score-cell"><strong><input type="number" min="0" max="100" id="totalScore" readonly></strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                <i class="fas fa-info-circle"></i> <strong>Примечание:</strong> Введите баллы по каждому критерию. Итоговый балл рассчитается автоматически (макс. 100).
+            </p>
+        </div>
+
+        <!-- Sources -->
+        <div class="method-section">
+            <h3><i class="fas fa-book"></i> Источники информации</h3>
+            <ul class="conclusions-list">
+                <li>Учебник информатики для 8 класса</li>
+                <li>Электронные образовательные ресурсы (РЭШ, Учи.ру)</li>
+                <li>Научно-популярная литература о истории математики</li>
+                <li>Онлайн-конвертеры систем счисления</li>
+                <li>Видеоуроки на YouTube</li>
+            </ul>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="method-section">
+            <h3><i class="fas fa-lightbulb"></i> Рекомендации учителю</h3>
+            <ul class="conclusions-list">
+                <li>Проведите вводный урок с демонстрацией примеров разных систем счисления</li>
+                <li>Помогите группам сформулировать конкретные вопросы для исследования</li>
+                <li>Предоставьте шаблоны и примеры оформления продуктов</li>
+                <li>Организуйте промежуточные консультации</li>
+                <li>Создайте атмосферу сотрудничества, а не конкуренции</li>
+            </ul>
+        </div>
+
+        <!-- Technical Recommendations -->
+        <div class="method-section">
+            <h3><i class="fas fa-code"></i> Технические рекомендации</h3>
+            <p style="margin-bottom: 1.5rem;"><strong>Для создания сайта рекомендуется использовать:</strong></p>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4><i class="fab fa-google"></i> Google Sites</h4>
+                    <p>Простой конструктор, бесплатен</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fab fa-microsoft"></i> Microsoft Sway</h4>
+                    <p>Интерактивные презентации</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fas fa-palette"></i> Tilda</h4>
+                    <p>Красивый дизайн (бесплатно 1 сайт)</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fas fa-code"></i> HTML/CSS</h4>
+                    <p>Для продвинутых групп</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts -->
+        <div class="method-section">
+            <h3><i class="fas fa-address-card"></i> Контакты</h3>
+            <div class="cards-container">
+                <div class="info-box">
+                    <h4>Учитель</h4>
+                    <p>____________________</p>
+                </div>
+                <div class="info-box">
+                    <h4>Email</h4>
+                    <p>____________________</p>
+                </div>
+                <div class="info-box">
+                    <h4>Школа</h4>
+                    <p>____________________</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="conclusions.html" class="btn"><i class="fas fa-arrow-left"></i> Вернуться к выводам проекта</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Проект "Системы счисления в повседневной жизни" | 8 класс | Методическая страничка</p>
+    </footer>
+
+    <!-- Auto-calculation script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.criteria-table tbody input:not(#totalScore)');
+            const totalInput = document.getElementById('totalScore');
+            
+            function calculateTotal() {
+                let total = 0;
+                inputs.forEach(input => {
+                    const val = parseInt(input.value);
+                    if (!isNaN(val)) total += val;
+                });
+                totalInput.value = total;
+            }
+            
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+        });
+    </script>
+
+</body>
+</html>
